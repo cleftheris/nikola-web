@@ -9,7 +9,7 @@ in Argyroupoli, Athens — Greek at `/`, English at `/en/`. Hosted on GitHub Pag
 site/                  ← everything that gets published
   index.html           Greek homepage
   en/index.html        English homepage
-  404.html             Not-found page (uses absolute /nikola-web/ paths)
+  404.html             Not-found page (uses root-absolute / paths)
   assets/css/          styles.css (design tokens at the top)
   assets/js/           main.js (menu, "open now" status, click-to-load map)
   assets/img/          optimised images + icons.svg sprite + logo
@@ -49,15 +49,17 @@ npm run images       # regenerate images after changing tools/source-images
 2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Every push to `main` validates the HTML and publishes `site/`.
 
-The site is configured for `https://cleftheris.github.io/nikola-web/`.
+The site is served from the custom domain `https://drnikola.gr/` (`site/CNAME`); the
+`github.io` and `www` URLs redirect there.
 
-### Using a custom domain
+### Changing the domain
 
-1. Add `site/CNAME` containing the domain (e.g. `www.example.gr`) and configure DNS per
+1. Update `site/CNAME` and the custom domain under **Settings → Pages**, and configure DNS per
    [GitHub’s guide](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
-2. Replace `https://cleftheris.github.io/nikola-web/` with the new origin in both
-   `index.html` files, `sitemap.xml` and `robots.txt`.
-3. In `site/404.html` replace `/nikola-web/` with `/`.
+2. Replace `https://drnikola.gr/` with the new origin in both `index.html` files
+   (canonical, hreflang, Open Graph and JSON-LD URLs), `sitemap.xml` and `robots.txt`.
+3. If the site is served from a sub-path (e.g. `user.github.io/repo/`), prefix the
+   root-absolute paths in `site/404.html` with that sub-path.
 
 ## Best practices applied
 
